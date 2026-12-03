@@ -284,3 +284,6 @@ exec_always sh -c 'pkill -f "^wl-paste --type image --watch cliphist store$"; ex
 
 # Clipboard picker
 bindsym $mod+v exec cliphist list | rofi -dmenu | cliphist decode | wl-copy
+
+# Delete clipboard entries (multi-select)
+bindsym $mod+Shift+v exec cliphist list | rofi -dmenu -multi-select -no-custom -p "Delete entries" | cliphist delete
