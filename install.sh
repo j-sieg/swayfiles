@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -e
 
-CONFIGS=(sway waybar rofi alacritty foot kanshi)
+CONFIGS=(sway waybar rofi foot kanshi cliphist)
 
 echo "📦 Installing core tools..."
 
 # May need to be commented if you already have these installed
-sudo rpm-ostree install alacritty btop fastfetch kanshi
+sudo rpm-ostree install --idempotent --allow-inactive btop fastfetch kanshi cliphist
 
 if fc-list | grep -qi "RobotoMono Nerd Font"; then
   echo "🔤 RobotoMono Nerd Font already installed, skipping..."

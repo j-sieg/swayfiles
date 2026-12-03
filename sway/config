@@ -32,7 +32,7 @@ set $menu $rofi_cmd -show drun
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 # Requires: desktop-backgrounds-compat, swaybg, jxl-pixbuf-loader
-output * bg /home/peck/Pictures/wallpapers/fall.jpg fill
+output * bg $HOME/Pictures/wallpapers/lotr.jpeg fill
 #
 # Example configuration:
 #
@@ -150,8 +150,10 @@ output * bg /home/peck/Pictures/wallpapers/fall.jpg fill
     # You can "split" the current object of your focus with
     # $mod+b or $mod+v, for horizontal and vertical splits
     # respectively.
-    bindsym $mod+b splith
-    bindsym $mod+v splitv
+    #
+    # IDK WHAT THESE 2 DO SO I'M JUST GOING TO COMMENT THEM OUT
+    # bindsym $mod+b splith
+    # bindsym $mod+v splitv
 
     # Switch the current container between different layout styles
     bindsym $mod+s layout stacking
@@ -232,7 +234,7 @@ include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "
 ### MY CUSTOM SHIT BELOW
 
 # Make foot enter toolbox immediately
-bindsym $mod+Shift+Return exec foot -e toolbox run -c fedora-toolbox-43 zsh
+bindsym $mod+Shift+Return exec foot -e toolbox run -c fedora-toolbox-45 zsh
 
 # Window gaps
 gaps inner 8
@@ -246,7 +248,7 @@ bindsym $mod+space exec swaymsg exec -- $menu
 bindsym $mod+Shift+f exec thunar
 
 # Lock
-bindsym ctrl+Shift+l exec swaylock -f -c 000000
+bindsym ctrl+Shift+l exec swaylock -f -i $HOME/Pictures/wallpapers/lotr.jpeg --indicator-caps-lock --show-failed-attempts
 
 # Output hotplug profiles
 exec_always pkill kanshi; kanshi
@@ -271,7 +273,14 @@ exec_always pkill swayidle; swayidle -w \
 
 # Screenshot keybinds
 ## Region select
-bindsym Shift+Print exec grim -g "$(slurp)" ~/Pictures/screenshot-$(date +%s).png
+bindsym Shift+Print exec grim -g "$(slurp)" - | wl-copy --type image/png && notify-send "Screenshot" "Copied to clipboard"
 
 # Night light
 exec_always sh -c 'pkill -x wlsunset; exec wlsunset -T 5500 -t 5499'
+
+# Clipboard history
+exec_always sh -c 'pkill -f "^wl-paste --type text --watch cliphist store$"; exec wl-paste --type text --watch cliphist store'
+exec_always sh -c 'pkill -f "^wl-paste --type image --watch cliphist store$"; exec wl-paste --type image --watch cliphist store'
+
+# Clipboard picker
+bindsym $mod+v exec cliphist list | rofi -dmenu | cliphist decode | wl-copy

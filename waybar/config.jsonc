@@ -132,6 +132,10 @@
             "warning": 30,
             "critical": 15
         },
+        "events": {
+          "on-discharging-warning": "notify-send -u normal 'Low Battery' 'Battery is at 30% or lower.'",
+          "on-discharging-critical": "notify-send -u critical 'Critical Battery' 'Plug in your charger immediately!'"
+        },
         "format": "{capacity}% {icon}",
         "format-full": "{capacity}% {icon}",
         "format-charging": "{capacity}% ",
